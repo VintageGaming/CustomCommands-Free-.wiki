@@ -49,7 +49,7 @@ arguments:
         type: online_player
         actions:
           message:
-            - "&e{sender} sent you a message!"
+            - "&eYou sent a message to [target_player]!"
           console:
             - "msg [target_player] Hello from {sender}!"
 ```
