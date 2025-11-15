@@ -11,6 +11,15 @@ actions:
   <action_type>: <value>
 ```
 
+or
+
+```yaml
+actions:
+  <action_type>:
+    - <value>
+    - <value>
+```
+
 ## Action Types
 
 The CustomCommands plugin supports a variety of action types, each with its own configuration options.
