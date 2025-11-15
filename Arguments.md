@@ -21,37 +21,44 @@ There are two main types of arguments:
 *   **Static Arguments:** These are fixed sub-commands, like `add` or `remove`. They must be typed exactly as they are defined.
 *   **Dynamic Arguments (Placeholders):** These capture user input and store it as a placeholder. They are defined by wrapping the placeholder name in square brackets, like `[player]`.
 
-### Placeholder Configuration
+---
 
-When you define a placeholder argument, you can also specify a `type` and a `type-error` message.
+## Placeholders
 
-*   `type`: The type of input to expect. This is used for validation.
-    *   **Valid Types:** `online_player`, `player`, `integer`, `double`, `world`, `text`
-*   `type-error`: The message to send if the user's input does not match the specified type.
+Placeholders are a powerful tool for creating dynamic and interactive commands. They allow you to capture user input and use it in your actions.
 
-### Example
+### Dynamic Placeholders `[]`
 
-Here is an example of a command that uses both static and placeholder arguments:
+As mentioned above, dynamic placeholders are defined in the `arguments` section of your command. They are created by wrapping a name in square brackets, like `[player]` or `[amount]`. These placeholders capture the value provided by the user in that position of the command.
+
+### Static Placeholders `{}`
+
+Static placeholders are system-defined values that are always available. The most common static placeholder is `{sender}`, which is always replaced with the name of the player who executed the command.
+
+**Important:** You do not need to define `{sender}` as an argument. It is automatically available in all actions.
+
+### Example of Both
+
+Here is an example that uses both a dynamic and a static placeholder:
 
 ```yaml
 arguments:
-  give:
+  message:
     arguments:
-      '[player]':
+      '[target_player]':
         type: online_player
-        type-error: "&cPlayer not found!"
-        arguments:
-          '[item]':
-            type: text
-            actions:
-              console:
-              - "give [player] [item] 1"
+        actions:
+          message:
+            - "&e{sender} sent you a message!"
+          console:
+            - "msg [target_player] Hello from {sender}!"
 ```
 
 In this example:
-*   `/mycommand give` is a valid command.
-*   `/mycommand give Notch` would capture "Notch" as the `[player]` placeholder.
-*   `/mycommand give Notch diamond` would execute the `give` command from the console.
+*   `[target_player]` is a **dynamic placeholder** that captures the name of the player to message.
+*   `{sender}` is a **static placeholder** that will be replaced with the name of the player who ran the command.
+
+---
 
 ## Argument-Specific Options
 
