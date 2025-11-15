@@ -45,7 +45,7 @@ arguments:
             type: text
             actions:
               console:
-              - "give {[player]} {[item]} 1"
+              - "give [player] [item] 1"
 ```
 
 In this example:
