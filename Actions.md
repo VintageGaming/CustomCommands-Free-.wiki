@@ -177,7 +177,7 @@ The `if` action allows for conditional execution of actions.
 ```yaml
 actions:
   if:
-    condition: "{sender_has_permission: my.permission}"
+    condition: "{sender_has_permission:my.permission}"
     then:
       - message:
           - "You have permission!"
@@ -193,7 +193,7 @@ The `switch` action allows for executing different sets of actions based on the 
 ```yaml
 actions:
   switch:
-    on: "{arg1}"
+    input: "[choice]"
     cases:
       "one":
         - message:
